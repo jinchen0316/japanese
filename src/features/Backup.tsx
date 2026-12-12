@@ -28,7 +28,9 @@ function now() {
 function summary(data: Record<string, unknown>) {
   const known = Array.isArray(data.known) ? data.known.length : 0
   const miss = data.kanaMiss && typeof data.kanaMiss === "object" ? Object.keys(data.kanaMiss).length : 0
-  return `已記住 ${known} 個單字 · 需加強 ${miss} 個假名`
+  const daily = data.srs && typeof data.srs === "object" ? Object.keys(data.srs).length : 0
+  const days = data.history && typeof data.history === "object" ? Object.keys(data.history).length : 0
+  return `每日學習 ${daily} 個單字（${days} 天紀錄）· 單字卡記住 ${known} 個 · 需加強 ${miss} 個假名`
 }
 
 function parse(text: string): Backup | string {

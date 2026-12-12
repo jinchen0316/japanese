@@ -1,6 +1,8 @@
-import { BookOpen, Grid3x3, Layers, ListChecks, MessageSquareText } from "lucide-react"
+import { useEffect } from "react"
+import { BookOpen, CalendarCheck, Grid3x3, Layers, ListChecks, MessageSquareText } from "lucide-react"
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Today } from "@/daily/Today"
 import { BackupDialog } from "@/features/Backup"
 import { Flashcards } from "@/features/Flashcards"
 import { KanaChart } from "@/features/KanaChart"
@@ -10,6 +12,7 @@ import { VocabQuiz } from "@/features/VocabQuiz"
 import { useStored } from "@/lib/learn"
 
 const TABS = [
+  { id: "today", label: "今日學習", icon: CalendarCheck },
   { id: "chart", label: "五十音表", icon: Grid3x3 },
   { id: "kanaQuiz", label: "假名測驗", icon: ListChecks },
   { id: "cards", label: "單字卡", icon: Layers },
@@ -18,8 +21,18 @@ const TABS = [
 ] as const
 
 export default function App() {
-  const [tab, setTab] = useStored<string>("tab", "chart")
-  const current = TABS.some((t) => t.id === tab) ? tab : "chart"
+  // 網址加上 #today（每日通知的連結）會直接打開今日學習
+  const [tab, setTab] = useStored<string>("tab", "today")
+  useEffect(() => {
+    const go = () => {
+      const h = location.hash.slice(1)
+      if (TABS.some((t) => t.id === h)) setTab(h)
+    }
+    go()
+    window.addEventListener("hashchange", go)
+    return () => window.removeEventListener("hashchange", go)
+  }, [setTab])
+  const current = TABS.some((t) => t.id === tab) ? tab : "today"
 
   return (
     <Tabs value={current} onValueChange={setTab} className="min-h-svh gap-0">
@@ -42,6 +55,9 @@ export default function App() {
 
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6">
         {/* forceMount：切換分頁時保留各頁的狀態（分數、目前卡片） */}
+        <TabsContent value="today" forceMount className="data-[state=inactive]:hidden">
+          <Today active={current === "today"} />
+        </TabsContent>
         <TabsContent value="chart" forceMount className="data-[state=inactive]:hidden">
           <KanaChart />
         </TabsContent>

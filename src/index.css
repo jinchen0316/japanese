@@ -80,3 +80,10 @@
   body { @apply bg-background text-foreground antialiased; }
   button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
 }
+
+/* 漢字上方的讀音 */
+rt {
+  font-size: 0.45em;
+  line-height: 1;
+  color: var(--muted-foreground);
+}
