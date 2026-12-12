@@ -1,6 +1,6 @@
 # 日文學習小站
 
-純前端的日文學習網頁，不需要安裝任何東西，直接用瀏覽器打開 `index.html` 即可。
+給中文使用者的日文入門學習網頁，使用 React + Vite + Tailwind CSS + [shadcn/ui](https://ui.shadcn.com) 元件。
 
 ## 功能
 - **五十音表**：平假名／片假名、清音／濁音／拗音，點擊可聽發音
@@ -9,10 +9,29 @@
 - **單字測驗**：日→中、中→日四選一
 - **常用句子**：自我介紹、購物、餐廳、問路、溝通，可遮住中文自我測試
 
-發音使用瀏覽器內建語音（建議 Chrome / Edge / Safari）。學習進度存在瀏覽器 localStorage。
+發音使用瀏覽器內建語音（建議 Chrome / Edge / Safari）。學習進度存在瀏覽器 localStorage。支援深色模式。
+
+## 開發
+```bash
+npm install
+npm run dev      # 開發伺服器
+npm run build    # 輸出到 dist/，可直接部署到任何靜態網站空間
+```
+
+## 專案結構
+```
+src/
+  components/ui/      shadcn/ui 元件（button, card, tabs, select, switch, toggle-group, progress, badge, input, label）
+  components/controls.tsx  共用控制項（分類選單、選項切換、開關、答案按鈕）
+  features/           各分頁：KanaChart, KanaQuiz, Flashcards, VocabQuiz, Phrases
+  lib/learn.ts        儲存、發音、洗牌等工具
+  data.ts             五十音、單字、句子資料
+```
+
+要新增 shadcn 元件可用 `npx shadcn@latest add <元件名稱>`（設定在 `components.json`）。
 
 ## 新增內容
-單字與句子都在 `data.js`，照格式新增即可：
-```js
+單字與句子都在 `src/data.ts`，照格式新增即可：
+```ts
 { jp: "電車", kana: "でんしゃ", zh: "電車", cat: "交通" },
 ```

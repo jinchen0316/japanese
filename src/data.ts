@@ -1,5 +1,9 @@
 // 五十音資料：[平假名, 片假名, 羅馬拼音]，null 代表空格
-const KANA_BASIC = [
+export type Kana = [string, string, string]
+export type KanaRow = (Kana | null)[]
+export type Word = { jp: string; kana: string; zh: string; cat: string }
+
+export const KANA_BASIC: KanaRow[] = [
   [["あ","ア","a"],["い","イ","i"],["う","ウ","u"],["え","エ","e"],["お","オ","o"]],
   [["か","カ","ka"],["き","キ","ki"],["く","ク","ku"],["け","ケ","ke"],["こ","コ","ko"]],
   [["さ","サ","sa"],["し","シ","shi"],["す","ス","su"],["せ","セ","se"],["そ","ソ","so"]],
@@ -13,7 +17,7 @@ const KANA_BASIC = [
   [["ん","ン","n"],null,null,null,null],
 ];
 
-const KANA_DAKUTEN = [
+export const KANA_DAKUTEN: KanaRow[] = [
   [["が","ガ","ga"],["ぎ","ギ","gi"],["ぐ","グ","gu"],["げ","ゲ","ge"],["ご","ゴ","go"]],
   [["ざ","ザ","za"],["じ","ジ","ji"],["ず","ズ","zu"],["ぜ","ゼ","ze"],["ぞ","ゾ","zo"]],
   [["だ","ダ","da"],["ぢ","ヂ","ji"],["づ","ヅ","zu"],["で","デ","de"],["ど","ド","do"]],
@@ -21,7 +25,7 @@ const KANA_DAKUTEN = [
   [["ぱ","パ","pa"],["ぴ","ピ","pi"],["ぷ","プ","pu"],["ぺ","ペ","pe"],["ぽ","ポ","po"]],
 ];
 
-const KANA_YOON = [
+export const KANA_YOON: KanaRow[] = [
   [["きゃ","キャ","kya"],["きゅ","キュ","kyu"],["きょ","キョ","kyo"]],
   [["しゃ","シャ","sha"],["しゅ","シュ","shu"],["しょ","ショ","sho"]],
   [["ちゃ","チャ","cha"],["ちゅ","チュ","chu"],["ちょ","チョ","cho"]],
@@ -36,7 +40,7 @@ const KANA_YOON = [
 ];
 
 // 單字：{ jp: 日文(漢字), kana: 讀音, zh: 中文, cat: 分類 }
-const VOCAB = [
+export const VOCAB: Word[] = [
   // 問候
   { jp: "おはよう", kana: "おはよう", zh: "早安", cat: "問候" },
   { jp: "こんにちは", kana: "こんにちは", zh: "你好／午安", cat: "問候" },
@@ -130,7 +134,7 @@ const VOCAB = [
 ];
 
 // 常用句子
-const PHRASES = [
+export const PHRASES: Word[] = [
   { jp: "はじめまして。", kana: "はじめまして", zh: "初次見面。", cat: "自我介紹" },
   { jp: "私は〇〇です。", kana: "わたしは〇〇です", zh: "我是〇〇。", cat: "自我介紹" },
   { jp: "台湾から来ました。", kana: "たいわんからきました", zh: "我從台灣來的。", cat: "自我介紹" },
