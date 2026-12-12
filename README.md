@@ -11,6 +11,12 @@
 
 發音使用瀏覽器內建語音（建議 Chrome / Edge / Safari）。學習進度存在瀏覽器 localStorage。支援深色模式。
 
+## 網址
+https://jinchen0316.github.io/japanese/
+
+每次推送到 `main`（或目前的開發分支）都會由 GitHub Actions 自動建置並部署到 GitHub Pages（設定在 `.github/workflows/deploy.yml`）。
+第一次使用前，要到 repo 的 **Settings → Pages → Build and deployment → Source** 選 **GitHub Actions**。
+
 ## 開發
 ```bash
 npm install
