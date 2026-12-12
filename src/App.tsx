@@ -1,14 +1,13 @@
-import { useState } from "react"
 import { BookOpen, Grid3x3, Layers, ListChecks, MessageSquareText } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { BackupDialog } from "@/features/Backup"
 import { Flashcards } from "@/features/Flashcards"
 import { KanaChart } from "@/features/KanaChart"
 import { KanaQuiz } from "@/features/KanaQuiz"
 import { Phrases } from "@/features/Phrases"
 import { VocabQuiz } from "@/features/VocabQuiz"
-import { store, useStored } from "@/lib/learn"
+import { useStored } from "@/lib/learn"
 
 const TABS = [
   { id: "chart", label: "五十音表", icon: Grid3x3 },
@@ -20,18 +19,7 @@ const TABS = [
 
 export default function App() {
   const [tab, setTab] = useStored<string>("tab", "chart")
-  const [armed, setArmed] = useState(false)
   const current = TABS.some((t) => t.id === tab) ? tab : "chart"
-
-  const reset = () => {
-    if (!armed) {
-      setArmed(true)
-      setTimeout(() => setArmed(false), 3000)
-      return
-    }
-    store.clear()
-    location.reload()
-  }
 
   return (
     <Tabs value={current} onValueChange={setTab} className="min-h-svh gap-0">
@@ -71,11 +59,9 @@ export default function App() {
         </TabsContent>
       </main>
 
-      <footer className="text-muted-foreground flex items-center justify-center gap-1 pb-6 text-sm">
-        學習進度自動儲存在這台裝置的瀏覽器中 ·
-        <Button variant="link" size="sm" className="h-auto px-1" onClick={reset}>
-          {armed ? "再按一次確認清除" : "清除進度"}
-        </Button>
+      <footer className="text-muted-foreground flex flex-col items-center gap-2 pb-8 text-sm">
+        <span>學習進度自動儲存在這個瀏覽器中</span>
+        <BackupDialog />
       </footer>
     </Tabs>
   )

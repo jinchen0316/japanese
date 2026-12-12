@@ -17,6 +17,23 @@ export const store = {
       /* 無法儲存時忽略 */
     }
   },
+  /** 所有 jp_ 開頭的資料（不含 jp_ 前綴） */
+  all(): Record<string, unknown> {
+    const out: Record<string, unknown> = {}
+    try {
+      for (const k of Object.keys(localStorage)) {
+        if (!k.startsWith("jp_")) continue
+        try {
+          out[k.slice(3)] = JSON.parse(localStorage.getItem(k) ?? "null")
+        } catch {
+          /* 跳過壞掉的資料 */
+        }
+      }
+    } catch {
+      /* ignore */
+    }
+    return out
+  },
   clear() {
     try {
       Object.keys(localStorage).filter((k) => k.startsWith("jp_")).forEach((k) => localStorage.removeItem(k))
