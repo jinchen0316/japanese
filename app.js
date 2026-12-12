@@ -5,7 +5,7 @@ const pick = (a) => a[Math.floor(Math.random() * a.length)];
 
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem("jp_" + k)) ?? d; } catch { return d; } },
-  set(k, v) { localStorage.setItem("jp_" + k, JSON.stringify(v)); },
+  set(k, v) { try { localStorage.setItem("jp_" + k, JSON.stringify(v)); } catch {} },
 };
 
 // 日文發音（瀏覽器內建語音）
@@ -268,8 +268,9 @@ $("#phHideZh").addEventListener("change", e => $("#phrases").classList.toggle("h
 renderPhrases();
 
 // ===== 清除進度 =====
-$("#resetAll").addEventListener("click", () => {
-  if (!confirm("確定要清除所有學習進度嗎？")) return;
-  Object.keys(localStorage).filter(k => k.startsWith("jp_")).forEach(k => localStorage.removeItem(k));
+$("#resetAll").addEventListener("click", (e) => {
+  const b = e.target;
+  if (!b.dataset.armed) { b.dataset.armed = 1; b.textContent = "再按一次確認清除"; setTimeout(() => { delete b.dataset.armed; b.textContent = "清除進度"; }, 3000); return; }
+  try { Object.keys(localStorage).filter(k => k.startsWith("jp_")).forEach(k => localStorage.removeItem(k)); } catch {}
   location.reload();
 });

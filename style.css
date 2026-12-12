@@ -1,4 +1,4 @@
-:root {
+:root { color-scheme: light;
   --bg: #fbf7f2; --card: #fff; --ink: #2b2b2b; --muted: #8a8178;
   --accent: #c8102e; --accent-soft: #fbe4e7; --ok: #2e8b57; --ok-soft: #e3f4ea;
   --line: #e8e0d6; --radius: 14px;
@@ -118,3 +118,14 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 20
   .big-kana { font-size: 4rem; }
   .flashcard { height: 220px; }
 }
+
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { color-scheme: dark;
+  --bg: #17181b; --card: #222428; --ink: #ecebe8; --muted: #a39d95; --accent: #ff5a6e; --accent-soft: #3a2228;
+  --ok: #5cc98a; --ok-soft: #1f3529; --line: #34363b; } }
+:root[data-theme=dark] { color-scheme: dark;
+  --bg: #17181b; --card: #222428; --ink: #ecebe8; --muted: #a39d95; --accent: #ff5a6e; --accent-soft: #3a2228;
+  --ok: #5cc98a; --ok-soft: #1f3529; --line: #34363b; }
+:root[data-theme=dark] .fc-back { background: #26282c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .fc-back { background: #26282c; } }
+button, select, input { color: inherit; }
+@media (prefers-reduced-motion: reduce) { .fc-inner, .kana-cell { transition: none; } }
