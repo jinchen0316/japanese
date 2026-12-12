@@ -35,6 +35,9 @@ export const DECK = deckData as DeckWord[]
 /** 所有可複習的字：每日單字庫 + 歌曲單字 */
 export const BY_ID = new Map([...DECK, ...SONG_WORDS].map((w) => [w.id, w]))
 export const DECK_IDS = new Set(DECK.map((w) => w.id))
+const DECK_BY_WORD = new Map(DECK.map((w) => [`${w.w}|${w.r}`, w.id]))
+/** 歌曲單字如果單字庫裡已經有同一個字，就共用單字庫那張卡，不會重複背 */
+export const cardId = (w: DeckWord) => DECK_BY_WORD.get(`${w.w}|${w.r}`) ?? w.id
 
 /** 本地日期 YYYY-MM-DD（不用 toISOString，避免時區跑掉） */
 export function today(d = new Date()) {

@@ -20,7 +20,8 @@ export function RubyText({ text, show = true }: { text: string; show?: boolean }
 }
 
 /** 單字：用單字和讀音對齊出每段漢字的讀音，例如 朝ご飯＋あさごはん → 朝[あさ]ご飯[はん] */
-export function toMarkup(word: string, reading: string) {
+export function toMarkup(word: string, reading: string): string {
+  if (word.startsWith("～")) return "～" + toMarkup(word.slice(1), reading)
   if (!KANJI.test(word)) return word
   const segs = word.match(/[一-鿿々〆ヶ]+|[^一-鿿々〆ヶ]+/g)!
   const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")

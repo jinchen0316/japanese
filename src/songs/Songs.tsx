@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { RubyText, RubyWord, plainReading } from "@/daily/Furigana"
-import { today, type Card as SrsCard } from "@/daily/srs"
+import { cardId, today, type Card as SrsCard } from "@/daily/srs"
 import { speak, useStored } from "@/lib/learn"
 
 import { SONGS, type Song } from "./data"
@@ -116,12 +116,12 @@ function BackButton({ onBack }: { onBack: () => void }) {
 
 function SongPage({ song, onBack }: { song: Song; onBack: () => void }) {
   const [cards, setCards] = useStored<Record<string, SrsCard>>("srs", {})
-  const added = song.vocab.filter((w) => cards[w.id]).length
+  const added = song.vocab.filter((w) => cards[cardId(w)]).length
   const addAll = () => {
     const day = today()
     setCards((c) => {
       const n = { ...c }
-      for (const w of song.vocab) n[w.id] ??= { due: day, ivl: 0, ease: 2.5, reps: 0, lapses: 0, first: day }
+      for (const w of song.vocab) n[cardId(w)] ??= { due: day, ivl: 0, ease: 2.5, reps: 0, lapses: 0, first: day }
       return n
     })
   }
@@ -203,7 +203,7 @@ function SongPage({ song, onBack }: { song: Song; onBack: () => void }) {
                   {w.m} <span className="text-muted-foreground">· {w.pos}</span>
                 </div>
               </div>
-              {cards[w.id] && (
+              {cards[cardId(w)] && (
                 <Badge variant="secondary" className="text-success">
                   <Check /> 已加入
                 </Badge>

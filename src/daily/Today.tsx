@@ -293,7 +293,7 @@ export function Today({ active }: { active: boolean }) {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {[3, 5, 6, 8, 10].map((n) => (
+                {[3, 5, 6, 8, 10, 12, 15].map((n) => (
                   <SelectItem key={n} value={String(n)}>
                     {n} 個
                   </SelectItem>
