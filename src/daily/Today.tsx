@@ -14,6 +14,7 @@ import { RubyText, RubyWord, plainReading } from "./Furigana"
 import {
   BY_ID,
   DECK,
+  DECK_IDS,
   DEFAULT_SETTINGS,
   MAX_REVIEWS,
   addDays,
@@ -70,7 +71,8 @@ export function Today({ active }: { active: boolean }) {
         .map(([id]) => id),
     [cards, day]
   )
-  const learnedToday = Object.values(cards).filter((c) => c.first === day).length
+  // 只算每日單字庫的新字（從歌曲加入的單字不佔每日名額）
+  const learnedToday = Object.entries(cards).filter(([id, c]) => c.first === day && DECK_IDS.has(id)).length
   const quota = newQuota(settings, due.length, learnedToday)
   const unseen = DECK.filter((w) => !cards[w.id])
   const newIds = unseen.slice(0, quota).map((w) => w.id)
@@ -184,7 +186,7 @@ export function Today({ active }: { active: boolean }) {
   // ---- 首頁／完成頁 ----
   const done = !!log.done
   const s = streak(history, day)
-  const learned = Object.keys(cards).length
+  const learned = Object.keys(cards).filter((id) => DECK_IDS.has(id)).length
   const mature = Object.values(cards).filter((c) => c.ivl >= 21).length
   const remainingDays = settings.newPerDay ? Math.floor(unseen.length / settings.newPerDay) : Infinity
   const minutes = Math.max(1, Math.round(Math.min(due.length, MAX_REVIEWS) * 0.15 + newIds.length * 1.2))

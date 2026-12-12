@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import { BookOpen, CalendarCheck, Grid3x3, Layers, ListChecks, MessageSquareText } from "lucide-react"
+import { BookOpen, CalendarCheck, Grid3x3, Layers, ListChecks, MessageSquareText, Music } from "lucide-react"
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Today } from "@/daily/Today"
@@ -8,6 +8,7 @@ import { Flashcards } from "@/features/Flashcards"
 import { KanaChart } from "@/features/KanaChart"
 import { KanaQuiz } from "@/features/KanaQuiz"
 import { Phrases } from "@/features/Phrases"
+import { Songs } from "@/songs/Songs"
 import { VocabQuiz } from "@/features/VocabQuiz"
 import { useStored } from "@/lib/learn"
 
@@ -18,6 +19,7 @@ const TABS = [
   { id: "cards", label: "單字卡", icon: Layers },
   { id: "vocabQuiz", label: "單字測驗", icon: BookOpen },
   { id: "phrases", label: "常用句子", icon: MessageSquareText },
+  { id: "songs", label: "日文歌", icon: Music },
 ] as const
 
 export default function App() {
@@ -72,6 +74,9 @@ export default function App() {
         </TabsContent>
         <TabsContent value="phrases" forceMount className="data-[state=inactive]:hidden">
           <Phrases />
+        </TabsContent>
+        <TabsContent value="songs" forceMount className="data-[state=inactive]:hidden">
+          <Songs />
         </TabsContent>
       </main>
 

@@ -43,9 +43,28 @@ export const store = {
   },
 }
 
+// 同一個 key 可能被好幾個元件同時使用（例如每日學習和日文歌都會改複習紀錄），
+// 一個元件寫入時通知其他元件同步，避免互相覆蓋
+const listeners = new Map<string, Set<(v: unknown) => void>>()
+const lastWritten = new Map<string, string>()
+
 export function useStored<T>(key: string, init: T) {
   const [v, setV] = useState<T>(() => store.get(key, init))
-  useEffect(() => store.set(key, v), [key, v])
+  useEffect(() => {
+    const l = (x: unknown) => setV(x as T)
+    if (!listeners.has(key)) listeners.set(key, new Set())
+    listeners.get(key)!.add(l)
+    return () => {
+      listeners.get(key)!.delete(l)
+    }
+  }, [key])
+  useEffect(() => {
+    const json = JSON.stringify(v)
+    if (lastWritten.get(key) === json) return
+    lastWritten.set(key, json)
+    store.set(key, v)
+    listeners.get(key)?.forEach((l) => l(v))
+  }, [key, v])
   return [v, setV] as const
 }
 
